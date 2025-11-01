@@ -1,0 +1,285 @@
+(890616 , A.F , Rev 1.89.0616.*) :
+									the FirstOrFly TempDrop for CCM2 is different with other CCMs
+
+(900226 , A.F , Rev 1.90.0224.*) :
+									Adding Temp Drop because of Middle Sequence
+
+(900927 , A.F , Rev 1.90.0927.*) :
+									modification in  GetCid() function to change two points from [30,-8],[80,+8] to
+									[30,-12],[80,+12]
+
+(901011 , A.F , Rev 3.90.1011.*) :
+									1. saving Heat Temperature parameters in TTiTeLoHeatTemp
+									2. change ConnectionString getting route to PCS_Parameters.XML file
+									
+910507 , A.F , Rev 3.91.0507.* :
+				added new status for heats with real Dh cycle , different Min and Max for Tap temperature
+				this is a request by Technical Office, Mr. Marandi
+				
+910723 ,M.B ,  Rev 3.91.0723.* :
+               modified a line with the points  [30,-12],[80,12] to two line with different ramp
+                    one line with the points of [30,-12],[55,0] and another line with the points  [55,0],[80,16]
+
+
+920201 ,M.B , Rev 4.192.0201.* :
+               for steel groups equal 1 ,the cast duration  consider 10% more than before only for calculating 
+               of the exit temperature of LF
+920229 ,M.B , Rev 4.292.0229.* :  
+               acording of shafie request is omitted the all of decreased temperature
+               in effect of cast duration on the exit temperature of LF
+               
+921127 , A.F , Rev 4.392.1127.*
+				added one condition to solve the problem Error in Calculating Heats that have DH before LF
+				
+930123 , A.F , Rev 4.493.0123.*
+				some problems solved, Minute --> TotalMinute
+				
+930422 , A.F , Rev 4.593.0422.*
+				objHeat.IsFlyTundish( objHeat.lDailyLineNo ) //A.F set to comment because 
+												             //one heat with tundish sequence equal 2 
+															 //and with 10 minutes Preparation suppose as Fly Tundish 
+															 
+930821 , A.F , Rev 4.693.0821.*
+				According to Technical Office, for Heats of CCM 1,3,4 , Negative value of CiD used
+				
+930828 , A.F , Rev 4.793.0828.*
+				According to Technical Office, some modification was done on negative value in CiD
+       
+
+
+***************** update usp_TtUpdateTemperature with following:  ********************
+--Time Temperature Logic
+CREATE PROCEDURE usp_TtUpdateTemperature 
+@DailyLineNo udt_DailyLineNo,
+@CurrentTargetTemp  udt_temper, -- add Fth_CurrentTargetTemp to THeat
+@CurrentEstimatedTemp  udt_temper, -- add Fth_CurrentEstimatedTemp to THeat
+@EAFEndTemp  udt_temper,
+@EAFEndTemp_Estimated udt_temper, -- add Fthe_EAFEndTemp_Estimated to THeatEAF
+@ARBegTemp udt_temper,
+@ARBegTemp_Estimated udt_temper, -- add Ftha_ARBegTemp_Estimated to THeatARStirring
+@AREndTemp udt_temper,
+@AREndTemp_Estimated udt_temper, -- add Ftha_AREndTemp_Estimated to THeatARStirring
+@LFBegTemp udt_temper,
+@LFBegTemp_Estimated udt_temper, -- add Fthl_LFBegTemp_Estimated to THeatLF
+@LFEndTemp udt_temper,
+@LFEndTemp_Estimated udt_temper, -- add Fthl_LFEndTemp_Estimated to THeatLF
+@SMUBegTemp udt_temper,
+@SMUBegTemp_Estimated udt_temper, -- add Fths_SMUBegTemp_Estimated to THeatSMU
+@SMUEndTemp udt_temper,
+@SMUEndTemp_Estimated udt_temper, -- add Fths_SMUEndTemp_Estimated to THeatSMU
+@CCMBegTemp udt_temper
+
+ AS
+BEGIN TRAN UpdateTemperature 
+DECLARE @ERR int
+
+UPDATE THeat SET Fth_CurrentTargetTemp=@CurrentTargetTemp, Fth_CurrentEstimatedTemp=@CurrentEstimatedTemp WHERE Fthe_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATEAF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+
+IF @EAFEndTemp <> 0
+BEGIN
+UPDATE THeatEAF SET Fthe_EAFEndTemp=@EAFEndTemp WHERE Fthe_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATEAF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @EAFEndTemp_Estimated <> 0
+BEGIN
+UPDATE THeatEAF SET Fthe_EAFEndTemp_Estimated=@EAFEndTemp_Estimated WHERE Fthe_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATEAF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @ARBegTemp <> 0
+BEGIN
+UPDATE THeatARStirring SET Ftha_ARBegTemp=@ARBegTemp WHERE Ftha_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATARStirring',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @ARBegTemp_Estimated <> 0
+BEGIN
+UPDATE THeatARStirring SET Ftha_ARBegTemp_Estimated=@ARBegTemp_Estimated WHERE Ftha_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATARStirring',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @AREndTemp <> 0
+BEGIN
+UPDATE THeatARStirring SET Ftha_AREndTemp=@AREndTemp WHERE Ftha_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATARStirring',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @AREndTemp_Estimated <> 0
+BEGIN
+UPDATE THeatARStirring SET Ftha_AREndTemp_Estimated=@AREndTemp_Estimated WHERE Ftha_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATARStirring',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @LFBegTemp <> 0
+BEGIN
+UPDATE THeatLF SET Fthl_LFBegTemp=@LFBegTemp WHERE Fthl_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATLF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @LFBegTemp_Estimated <> 0
+BEGIN
+UPDATE THeatLF SET Fthl_LFBegTemp_Estimated=@LFBegTemp_Estimated WHERE Fthl_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATLF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @LFEndTemp <> 0
+BEGIN
+UPDATE THeatLF SET Fthl_LFEndTemp=@LFEndTemp WHERE Fthl_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATLF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @LFEndTemp_Estimated <> 0
+BEGIN
+UPDATE THeatLF SET Fthl_LFEndTemp_Estimated=@LFEndTemp_Estimated WHERE Fthl_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATLF',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @SMUBegTemp <> 0
+BEGIN
+UPDATE THeatSMU SET Fths_SMUBegTemp=@SMUBegTemp WHERE Fths_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATSMU',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @SMUBegTemp_Estimated <> 0
+BEGIN
+UPDATE THeatSMU SET Fths_SMUBegTemp_Estimated=@SMUBegTemp_Estimated WHERE Fths_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATSMU',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @SMUEndTemp <> 0
+BEGIN
+UPDATE THeatSMU SET Fths_SMUEndTemp=@SMUEndTemp  WHERE Fths_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATSMU',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+IF @SMUEndTemp_Estimated <> 0
+BEGIN
+UPDATE THeatSMU SET Fths_SMUEndTemp_Estimated=@SMUEndTemp_Estimated  WHERE Fths_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATSMU',16,1)
+ROLLBACK TRAN
+RETURN
+END
+END
+
+UPDATE THeatCCM SET Fthc_CCMBegTemp=@CCMBegTemp WHERE Fthc_DailyLineno=@DailyLineNo
+SET @ERR=@@ERROR
+IF @ERR<>0 
+BEGIN
+RAISERROR ('UPDATE ERROR IN THEATCCM',16,1)
+ROLLBACK TRAN
+RETURN
+END
+
+COMMIT TRAN UpdateTemperature
+GO
+****************************************************************************************************************
+
+
+1- Change the path of CmnTelSteelShop reference in the project to D:\IRISAPCS
+2- Resolve the warning regarding CmnTelSteelShop assembly
+3- Consider AlarmPosition enumeration in CConst should be regarded in Heat Viewer
+
+(A.F 880810 Rev 1.1.1.27683)
+							Modifications on " Ladle Empty Time " ," Ladle Skull" , "Casting Duration" , "PreHeating"
+							
+(A.F 881014 Rev 1.10.14.21582)
+							Modification on Bubbeling ARStirring on Turret	, Added objEntityMng.ReadTmpAdj_ArStr_OnTurret()						
+							
+(A.F, 931015, Rev 4.893.1015.*)
+							According to Technical Office, Negative effect has been commented						
+							
+(A.F, 941204, Rev 6.194.1204.*)
+							1. Merging Old and New Function makes some modifications
+							2. Calculating TLiq Changed from Acceptance to Standard
+							
+(A.F, 950218, Rev 6.295.0218.*)
+							calculating "Cid" in GetCid() function has been changed, the point [55,0] changed to [45,0]

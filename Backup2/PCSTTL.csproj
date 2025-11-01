@@ -1,0 +1,176 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectType>Local</ProjectType>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A9748821-C25A-41F9-B11D-2974FFB92111}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <AssemblyKeyContainerName>
+    </AssemblyKeyContainerName>
+    <AssemblyName>PCSTTL</AssemblyName>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <DefaultClientScript>JScript</DefaultClientScript>
+    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
+    <DefaultTargetSchema>IE50</DefaultTargetSchema>
+    <DelaySign>false</DelaySign>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PCSTTL</RootNamespace>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+    <StartupObject>
+    </StartupObject>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>true</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>false</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>false</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>true</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>none</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CmnTelSteelShop">
+      <Name>CmnTelSteelShop</Name>
+      <HintPath>..\..\CmnTelSteelShop.dll</HintPath>
+    </Reference>
+    <Reference Include="DebugLevel">
+      <Name>DebugLevel</Name>
+      <HintPath>D:\IRISAPCS\DebugLevel.dll</HintPath>
+    </Reference>
+    <Reference Include="Logger">
+      <Name>Logger</Name>
+      <HintPath>D:\IRISAPCS\Logger.dll</HintPath>
+    </Reference>
+    <Reference Include="PmTelSteelShop">
+      <Name>PmTelSteelShop</Name>
+      <HintPath>D:\IRISAPCS\PmTelSteelShop.dll</HintPath>
+    </Reference>
+    <Reference Include="RtTelSteelShop">
+      <Name>RtTelSteelShop</Name>
+      <HintPath>D:\IRISAPCS\RtTelSteelShop.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <Name>System</Name>
+    </Reference>
+    <Reference Include="System.Data">
+      <Name>System.Data</Name>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Name>System.XML</Name>
+    </Reference>
+    <Reference Include="Telsoft">
+      <Name>Telsoft</Name>
+      <HintPath>D:\IRISAPCS\Telsoft.dll</HintPath>
+    </Reference>
+    <Reference Include="TtTelSteelShop">
+      <Name>TtTelSteelShop</Name>
+      <HintPath>D:\IRISAPCS\TtTelSteelShop.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App.ico" />
+    <Content Include="comments.txt" />
+    <Compile Include="AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BackwardCalTemp.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClockCalTemp.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CommLayer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Const.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CSteelCodeStandard.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DebugInput.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EntityManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="GeneralEntity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Heat.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HeatPU.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HtTmpParams.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="RawDBInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TargetAddr.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TiTeLoBusiness.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TiTeLoManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TiTeLoParams.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+</Project>

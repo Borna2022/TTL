@@ -1,0 +1,2 @@
+D:\new-pcs\TTL\PCSTTL 6.295.218.26222\obj\Debug\PCSTTL.exe
+D:\new-pcs\TTL\PCSTTL 6.295.218.26222\obj\Debug\PCSTTL.pdb

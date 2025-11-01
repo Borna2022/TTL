@@ -1,0 +1,83 @@
+1- Change the path of CmnTelSteelShop reference in the project to D:\IRISAPCS
+2- Resolve the warning regarding CmnTelSteelShop assembly
+3- Consider AlarmPosition enumeration in CConst should be regarded in Heat Viewer
+
+(A.F 880810 Rev 1.1.1.27683)
+							Modifications on " Ladle Empty Time " ," Ladle Skull" , "Casting Duration" , "PreHeating"
+							
+(A.F 881014 Rev 1.10.14.21582)
+							Modification on Bubbeling ARStirring on Turret	, Added objEntityMng.ReadTmpAdj_ArStr_OnTurret()						
+
+(890616 , A.F , Rev 1.89.0616.*) :
+									the FirstOrFly TempDrop for CCM2 is different with other CCMs
+
+(900226 , A.F , Rev 1.90.0224.*) :
+									Adding Temp Drop because of Middle Sequence
+
+(900927 , A.F , Rev 1.90.0927.*) :
+									modification in  GetCid() function to change two points from [30,-8],[80,+8] to
+									[30,-12],[80,+12]
+
+(901011 , A.F , Rev 3.90.1011.*) :
+									1. saving Heat Temperature parameters in TTiTeLoHeatTemp
+									2. change ConnectionString getting route to PCS_Parameters.XML file
+									
+910507 , A.F , Rev 3.91.0507.* :
+				added new status for heats with real Dh cycle , different Min and Max for Tap temperature
+				this is a request by Technical Office, Mr. Marandi
+				
+910723 ,M.B ,  Rev 3.91.0723.* :
+               modified a line with the points  [30,-12],[80,12] to two line with different ramp
+                    one line with the points of [30,-12],[55,0] and another line with the points  [55,0],[80,16]
+
+
+920201 ,M.B , Rev 4.192.0201.* :
+               for steel groups equal 1 ,the cast duration  consider 10% more than before only for calculating 
+               of the exit temperature of LF
+920229 ,M.B , Rev 4.292.0229.* :  
+               acording of shafie request is omitted the all of decreased temperature
+               in effect of cast duration on the exit temperature of LF
+               
+921127 , A.F , Rev 4.392.1127.*
+				added one condition to solve the problem Error in Calculating Heats that have DH before LF
+				
+930123 , A.F , Rev 4.493.0123.*
+				some problems solved, Minute --> TotalMinute
+				
+930422 , A.F , Rev 4.593.0422.*
+				objHeat.IsFlyTundish( objHeat.lDailyLineNo ) //A.F set to comment because 
+												             //one heat with tundish sequence equal 2 
+															 //and with 10 minutes Preparation suppose as Fly Tundish 
+															 
+930821 , A.F , Rev 4.693.0821.*
+				According to Technical Office, for Heats of CCM 1,3,4 , Negative value of CiD used
+				
+930828 , A.F , Rev 4.793.0828.*
+				According to Technical Office, some modification was done on negative value in CiD
+       
+
+(A.F, 931015, Rev 4.893.1015.*)
+							According to Technical Office, Negative effect has been commented						
+							
+(A.F, 941204, Rev 6.194.1204.*)
+							1. Merging Old and New Function makes some modifications
+							2. Calculating TLiq Changed from Acceptance to Standard
+							
+(A.F, 950218, Rev 6.295.0218.*)
+							calculating "Cid" in GetCid() function has been changed, the point [55,0] changed to [45,0]
+							
+(A.F, 951029, Rev 7.195.1029.*)
+							modified through IRISA Project by Mrs. SHAMS.
+(A.F, 951029, Rev 7.295.1111.*)
+						claculating LF Arrive Temperature was changed. Now it's calculating by Liquidus Temp. and Super Heat.
+						and for calculating EAF tap Temp. added "MaterialsStd" in CConst and Read "mobjStCodeTapAdditive"  .
+						
+(A.F, 971026, Rev 7.397.1026.*)
+						Added saving nLfExit_Temp parameter in arrlst_HeatTmpParams if The Heat should be send 
+						to SMU after LF(CBackwardCalTemp.TRLFtoSMUTemp() function)
+						
+(A.F, 980307, Rev 7.498.0307.*)
+						modification on effect of Casting Duration on Temperature(CiD) by Request of Tech. Office(Mr Khosravan)
+						
+(A.F, 4000130, Rev 7.5400.0130.*)
+						to eliminate generation of Alarms on heats, "return" was added to CBackwardCalTemp.GetAlarmInfo() function
